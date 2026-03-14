@@ -1,0 +1,33 @@
+[project]
+name = "rag-profile-matching"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.18.4",
+    "numpy>=2.4.2",
+    "openai>=2.28.0",
+    "pgvector>=0.4.2",
+    "prompt-toolkit>=3.0.52",
+    "psycopg2>=2.9.11",
+    "pymupdf>=1.27.2",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.2",
+    "rich>=14.3.3",
+    "sqlalchemy>=2.0.48",
+]
+
+
+[project.scripts]
+rpm-retrieval = "rag_profile_matching.adapters.cli.cli:main"
+rpm-ingestion = "rag_profile_matching.adapters.ingestion.ingestion:main"
+
+[build-system]
+requires = ["uv_build>=0.10.4,<0.11.0"]
+build-backend = "uv_build"
+
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
